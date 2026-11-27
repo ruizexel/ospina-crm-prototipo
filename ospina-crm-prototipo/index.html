@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ospina Catering · CRM (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/crm.css">
+<style>
+  body { margin: 0; background: #F6F5F2; }
+  #proto-map { position: fixed; left: 12px; bottom: 12px; z-index: 1000; font: 13px/1.4 Inter, system-ui, sans-serif; }
+  #proto-map summary { list-style: none; cursor: pointer; background: #1C1B18; color: #fff; padding: 10px 14px; border-radius: 999px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  #proto-map summary::-webkit-details-marker { display: none; }
+  #proto-map summary:focus-visible { outline: 2px solid #2456C4; outline-offset: 2px; }
+  #proto-map .panel { margin-bottom: 8px; background: #fff; color: #1C1B18; border: 1px solid #E3E0D8; border-radius: 14px; padding: 14px; width: 280px; max-height: 70vh; overflow: auto; box-shadow: 0 16px 40px rgba(0,0,0,.2); }
+  #proto-map h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #5C5A53; margin: 12px 0 4px; }
+  #proto-map h2:first-of-type { margin-top: 4px; }
+  #proto-map a { display: block; padding: 6px 8px; border-radius: 8px; color: #1C1B18; text-decoration: none; }
+  #proto-map a:hover, #proto-map a[aria-current="page"] { background: #F1EFEA; }
+  #proto-map p { margin: 0 0 6px; color: #5C5A53; font-size: 12px; }
+  #proto-map[open] { display: flex; flex-direction: column-reverse; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<details id="proto-map">
+  <summary>Mapa de pantallas</summary>
+  <nav class="panel" aria-label="Mapa de pantallas del prototipo">
+    <p>Atajo del prototipo para saltar entre vistas. No es parte del producto: lo normal es entrar por el login.</p>
+    <h2>Acceso</h2>
+    <a href="Login.dc.html">Iniciar sesión</a>
+    <h2>Dueña</h2>
+    <a href="Main.dc.html">Inicio</a>
+    <a href="Kanban.dc.html">Seguimiento (tablero)</a>
+    <a href="Herramientas.dc.html">Herramientas</a>
+    <a href="Precios.dc.html">Precios y reglas</a>
+    <a href="Trafico.dc.html">Tráfico de la web</a>
+    <a href="Usuarios.dc.html">Usuarios y roles</a>
+    <h2>Asesor</h2>
+    <a href="Asesor-Inicio.dc.html">Inicio</a>
+    <a href="Asesor-Kanban.dc.html">Seguimiento</a>
+    <a href="Asesor-Herramientas.dc.html">Herramientas</a>
+    <a href="Asesor-Trafico.dc.html">Tráfico de la web</a>
+    <h2>Organizador y Cocina</h2>
+    <a href="Org-Lista.dc.html">Calendario del organizador</a>
+    <a href="Cocina-Lista.dc.html">Calendario de cocina</a>
+    <h2>Referencia de diseño</h2>
+    <a href="Guia.dc.html">Guía de estilo</a>
+    <a href="Estados.dc.html">Estados (vacío, carga, error)</a>
+  </nav>
+</details>
+
+<script src="src/screens.js"></script>
+<script src="src/dc-runtime.js"></script>
+<script>
+  (function () {
+    var map = document.getElementById('proto-map');
+    document.addEventListener('dc:navigate', function (e) {
+      map.open = false;
+      map.querySelectorAll('a').forEach(function (a) {
+        if (a.getAttribute('href') === e.detail) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    });
+    window.DCApp.start(document.getElementById('app'), 'Login.dc.html');
+  })();
+</script>
+</body>
+</html>
